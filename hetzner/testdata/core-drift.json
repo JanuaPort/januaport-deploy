@@ -1,5 +1,5 @@
 {
-  "SourceCommit": "fee4395a8de8796720dbd98ca1c681442bf4e419",
+  "SourceCommit": "93c9e684e7d6d7d818816b1853dcc3274cef9c9a",
   "CoreTemplateSHA256": "31ae81ae8eedfc55536277a425c8fac2d093b6f143be6bb34a5508dc6f8b0fd8",
   "CoreSections": {
     "package_update": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
@@ -12,9 +12,9 @@
     "write_files:/etc/tmpfiles.d/jnpt-tunnel.conf": "fc85d922efdb696503eb71cd00a6c07ede818572d59e4743c133b945152c7780",
     "write_files:/opt/jnpt/apt-schluessel.sh": "85409c54933071f7ff9752f64756965785cb6557a36a2ff57c0371adbc1a9435",
     "write_files:/opt/jnpt/askpass.sh": "c92ea750312bd736249194e897acf9efa7f77b7cd1d465b33a2447542ddc9bc9",
-    "write_files:/opt/jnpt/bootstrap.sh": "a1b1531f6d5d14f9f62dd08a6e47d2414053e2e6d16118b835beb287b7201ddd",
+    "write_files:/opt/jnpt/bootstrap.sh": "ebc46c34ee5372bc6ab053b39e6bc2de0b9c379b57ca9e2a3277edec4e60371a",
     "write_files:/opt/jnpt/metadata-guard.sh": "e7beeb89c673b9f84ba6c350351b21c8924688e931bba4a49a01089d707ac136",
-    "write_files:/opt/jnpt/staging/.env": "bbbfb08da395e1c7206d0c1c67601db9ba3043c0390f7d406be31d1130e981b5"
+    "write_files:/opt/jnpt/staging/.env": "4e85bab20569d196665b9737b8fde2618e208530147d8c3dfda05f479f77a6dd"
   },
   "Exceptions": {
     "runcmd": {
@@ -33,7 +33,7 @@
       "Reason": "Nur Kommentare und Shell-Leerraum verschieden; gleicher 0600-Quelldateiweg, Username und Passwort ueber Askpass. Echter Git-Credential-/execve-Test aus #1497."
     },
     "write_files:/opt/jnpt/bootstrap.sh": {
-      "Core": "a1b1531f6d5d14f9f62dd08a6e47d2414053e2e6d16118b835beb287b7201ddd",
+      "Core": "ebc46c34ee5372bc6ab053b39e6bc2de0b9c379b57ca9e2a3277edec4e60371a",
       "Deploy": "",
       "Reason": "Ersetzt durch /usr/local/sbin/jnpt-start und config-holen.sh (#1497/#1501): strengere Dateipruefung, flock, gepruefter Konfig-Klon, PAT-Loeschung erst nach Erfolg. BOX-Beilage des Herkunftsmoduls gehoert nicht zur generischen VM."
     },
@@ -54,7 +54,7 @@
     },
     "write_files:/usr/local/sbin/jnpt-start": {
       "Core": "",
-      "Deploy": "561c6b1905b2cf379598cdd4d08a719e903c8032a87ce5e517d7a130b3f83768",
+      "Deploy": "b591d4e346555d2c2d9eec36eaf90d5b4f9a404948db168f86abb5e95b0c6b7a",
       "Reason": "Bewusster Betreiberstart aus #1497 statt bootstrap.sh; strengere Modus-/Eigentuemer-/Symlink-/Einzeilenpruefung, root/flock, PAT-Erhalt bei Fehler und bestehende .env erhalten. #1501 ergaenzt geprueften Klon und laute Fehler/MOTD. #1512: Handstart verlangt eingehaengtes Datenvolume auch nach Neustart mit nofail; keine Anlage auf Root-Platte."
     }
   }
