@@ -58,11 +58,14 @@ write_files:
             - "127.0.0.1:8484:8484"
           environment:
             JNPT_MASTER_KEY: ${JNPT_MASTER_KEY:-}
+            JNPT_MASTER_KEY_DIR: /schluessel
           volumes:
             - jnpt-data:/data
+            - jnpt-schluessel:/schluessel
           restart: unless-stopped
       volumes:
         jnpt-data:
+        jnpt-schluessel:
 
   - path: /opt/jnpt/.env.example
     permissions: "0644"
