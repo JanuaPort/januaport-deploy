@@ -67,7 +67,26 @@ docker compose --env-file .env pull
 docker compose --env-file .env up -d
 ```
 
-`/data` (Volume `jnpt-data`) bleibt beim Image-Tausch unberührt.
+`/data` (Volume `jnpt-data`) und `/schluessel` (Volume `jnpt-schluessel`)
+bleiben beim Image-Tausch unberührt.
+
+## Master-Schlüssel
+
+Ab 1.21.0 liegt ein selbst erzeugter Master-Schlüssel im eigenen Volume
+`jnpt-schluessel`, getrennt von der Datenbank (JanuaPort/januaport#2193). Eine
+Kopie des Datenvolumes enthält ihn nicht, zum Wiederherstellen brauchen Sie ihn
+zusätzlich. Verwahren Sie ihn deshalb auch selbst, getrennt von den Sicherungen,
+und löschen Sie das Volume nie (auch nicht mit `docker compose down -v`). Beide
+Volumes liegen auf derselben Maschine.
+
+- **Mit gesetztem `JNPT_MASTER_KEY`** ändert sich nichts: Dieser Wert gilt.
+- **Bestandsanlage mit `/data/jnpt.key`:** Sie läuft nach dem Update weiter,
+  meldet die Datei bei jedem Start und zieht nicht von selbst um. Den Umzug
+  beschreibt die [Installationsanleitung](https://januaport.ai/anleitung/installation.md),
+  Abschnitt 5.
+- **Zurück auf eine Version vor 1.21.0:** Sie kennt `JNPT_MASTER_KEY_DIR` nicht.
+  Setzen Sie vorher `JNPT_MASTER_KEY_FILE: /schluessel/jnpt.key` unter
+  `environment` und lassen Sie das Volume eingehängt.
 
 ## Sicherheits-Defaults
 

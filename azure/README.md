@@ -84,3 +84,6 @@ Laufzeitgeheimnisse erst nach dem Boot in dieser Datei eintragen, niemals in
 Azure `custom_data`/Metadaten oder die hochgeladene `cloud-init.yaml` (#1497).
 Die mitgelieferte Vorlage enthält nur öffentliche Konfiguration und einen leeren
 `JNPT_MASTER_KEY`; Platzhalter nicht vor dem Upload mit Geheimnissen füllen.
+Bleibt `JNPT_MASTER_KEY` leer, liegt der erzeugte Schlüssel ab 1.21.0 im Volume
+`jnpt-schluessel`, getrennt von den Daten. Sichern und verwahren wie in
+[`../compose/README.md`](../compose/README.md), „Master-Schlüssel“.

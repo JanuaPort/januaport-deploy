@@ -32,6 +32,11 @@ services:
       # Docker-Secret/Datei mounten und JNPT_MASTER_KEY_FILE statt JNPT_MASTER_KEY
       # setzen — Muster in docker/docker-compose.prod.yml im Produkt-Repo.
       JNPT_MASTER_KEY: ${JNPT_MASTER_KEY:-}
+      # Schlüsselordner (JanuaPort/januaport#2193, ab 1.21.0): Ohne JNPT_MASTER_KEY
+      # liegt der erzeugte Schlüssel im eigenen Volume, nicht neben der Datenbank.
+      # Eine Bestandsanlage mit /data/jnpt.key nutzt weiter diese Datei und meldet
+      # sie, bis sie umgezogen ist (README, „Master-Schlüssel“).
+      JNPT_MASTER_KEY_DIR: /schluessel
       # SSO (Entra) — Familie JNPT_SSO_*, leer = SSO aus. Reihenfolge und
       # JNPT_PUBLIC_URL wie im Runbook-Beispiel (docs/deploy-hetzner.md §11.6.2
       # im Produkt-Repo) — JNPT_PUBLIC_URL gehört funktional zum selben Block
@@ -59,9 +64,11 @@ services:
       JNPT_DATABASES_DIR: ${JNPT_DATABASES_DIR:-}
       JNPT_KARTEIEN_DIR: ${JNPT_KARTEIEN_DIR:-}
     volumes:
-      # Persistenz für DB, Master-Key-Datei (falls selbst erzeugt) und die
-      # Standardpfade der obigen *_DIR-Variablen.
+      # Persistenz für DB und die Standardpfade der obigen *_DIR-Variablen.
       - jnpt-data:/data
+      # Master-Key, falls selbst erzeugt. Eine Kopie des Datenvolumes enthält ihn
+      # nicht: zusätzlich sichern, GETRENNT von den Sicherungen verwahren.
+      - jnpt-schluessel:/schluessel
     restart: unless-stopped
     # Bewusst KEIN docker-healthcheck: Das distroless-Image hat weder Shell
     # noch curl/wget, das Binary bietet kein Health-Subcommand. Liveness prüft
@@ -69,3 +76,6 @@ services:
 
 volumes:
   jnpt-data:
+  # Nie umbenennen oder löschen (auch nicht mit `down -v`): Ohne den Schlüssel
+  # startet die Anlage nicht mehr.
+  jnpt-schluessel:
